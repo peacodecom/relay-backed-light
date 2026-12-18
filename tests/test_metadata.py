@@ -39,7 +39,7 @@ def test_manifest_and_hacs_metadata():
     hacs = json.loads((ROOT / "hacs.json").read_text())
     assert manifest["domain"] == DOMAIN
     assert manifest["config_flow"] is True
-    assert manifest["integration_type"] == "helper"
+    assert manifest["integration_type"] == "device"
     assert manifest["categories"] == ["helpers", "lighting"]
     assert manifest["iot_class"] == "calculated"
     assert set(manifest["dependencies"]) == {"light", "switch"}

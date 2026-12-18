@@ -6,9 +6,23 @@ documentation consistent with behavior changes.
 ## Local checks
 
 Use an isolated Python environment, version **3.14.2 or later** in the 3.14
-series. Install the dependencies from `requirements-dev.txt` with pip, then run
-`ruff check .`, `ruff format --check .`, and `pytest` at the repository root.
-No Home Assistant instance, `/config` directory, or credentials are required.
+series. One option is `uv` (see its
+[installation instructions](https://docs.astral.sh/uv/getting-started/installation/)).
+From the repository root, create and activate the environment, install the
+development requirements, and run the checks:
+
+```sh
+uv python install 3.14.2
+uv venv --python 3.14.2 .venv
+source .venv/bin/activate
+uv pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+pytest
+```
+
+`.venv/` is git-ignored. No Home Assistant instance, `/config` directory, or
+credentials are required.
 
 The pinned pytest plugin supplies HA **2026.10.4**. Do not add a conflicting
 direct Home Assistant requirement. Minimum support is HA **2026.10.0**.

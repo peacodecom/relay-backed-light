@@ -6,8 +6,8 @@
   "config_flow": true,
   "dependencies": ["light", "switch"],
   "documentation": "https://github.com/peacodecom/relay-backed-light",
-  "integration_type": "helper",
+  "integration_type": "device",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/peacodecom/relay-backed-light/issues",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

@@ -8,6 +8,7 @@ from homeassistant.components.light import ColorMode, LightEntityFeature
 from homeassistant.const import EVENT_CALL_SERVICE
 from homeassistant.core import Context, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant_custom_component.common import async_mock_service
 
 
@@ -40,6 +41,15 @@ async def test_setup_never_calls_physical_services(hass, setup_light):
         assert not calls
     finally:
         remove_listener()
+
+
+async def test_entity_is_registered_as_device(hass, setup_light):
+    entry, _ = await setup_light()
+    device = dr.async_get(hass).async_get_device_by_identifier(
+        ("relay_backed_light", entry.entry_id), entry.entry_id
+    )
+    assert device is not None
+    assert device.config_entry_id == entry.entry_id
 
 
 async def test_state_events_mirror_and_retain_capabilities(hass, setup_light):

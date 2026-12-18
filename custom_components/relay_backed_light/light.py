@@ -23,10 +23,11 @@ from homeassistant.const import (
 )
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import async_track_state_change_event
 
-from .const import CONF_LIGHT, CONF_RELAY, DEFAULT_OPTIONS
+from .const import CONF_LIGHT, CONF_RELAY, DEFAULT_OPTIONS, DOMAIN
 from .sequence import PowerSequence, SequenceTimeout, SourceCommandError, Timing
 
 _LOGGER = logging.getLogger(__name__)
@@ -74,6 +75,12 @@ class RelayBackedLight(LightEntity):
         self._timing = Timing(**(DEFAULT_OPTIONS | dict(entry.options)))
         self._changed = asyncio.Event()
         self._sequence: PowerSequence | None = None
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)},
+            name=entry.data[CONF_NAME],
+            manufacturer="peacode",
+            model="Relay-backed Light",
+        )
 
     async def async_added_to_hass(self) -> None:
         """Observe both entities; never power on as a side effect of setup."""
