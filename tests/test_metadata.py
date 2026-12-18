@@ -47,12 +47,12 @@ def test_manifest_and_hacs_metadata():
     assert "zip_release" not in hacs
 
 
-def test_public_repository_and_maintainer():
+def test_public_repository_and_codeowner():
     manifest = json.loads((COMPONENT / "manifest.json").read_text())
     repository = "https://github.com/peacodecom/relay-backed-light"
     assert manifest["documentation"] == repository
     assert manifest["issue_tracker"] == f"{repository}/issues"
-    assert manifest["codeowners"] == ["@norman-bauer"]
+    assert manifest["codeowners"] == ["@peacodecom"]
 
 
 def test_mit_license_is_shipped_with_the_integration():

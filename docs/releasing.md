@@ -6,7 +6,7 @@
   trademark **peacode**. Copyright holder and maintainer:
   [Norman Bauer](https://github.com/norman-bauer).
 - Check that repository links are reachable and manifest `codeowners` contains
-  `@norman-bauer`. Validate the completed manifest with hassfest and the
+  `@peacodecom`. Validate the completed manifest with hassfest and the
   HACS/Marketplace checks.
 - Keep GitHub repository topics set under **About → Edit → Topics**, for example
   `home-assistant`, `home-assistant-custom-component`, `hacs`, `lighting`, and
