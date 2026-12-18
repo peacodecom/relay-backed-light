@@ -160,3 +160,9 @@ HA **2026.10.4** mit. Keine abweichende direkte HA-Abhängigkeit ergänzen.
 Mindestversion **2026.10.0** und aktuelle unterstützte HA-Versionen sind zusätzlich
 zu prüfen; der CI-Teststand allein belegt nicht deren gesamte Kompatibilität.
 Die CI benötigt weder eine laufende HA-Instanz noch Zugriff auf `/config`.
+
+## KI-Unterstützung
+
+Bei Entwurf, Implementierung, Tests und Dokumentation kamen teilweise
+generative KI-Werkzeuge zum Einsatz. Der Maintainer bleibt für Prüfung, Tests
+und Veröffentlichungen verantwortlich.

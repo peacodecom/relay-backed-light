@@ -173,3 +173,9 @@ and [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE), copyright © 2026 Norman Bauer.
 See [ownership and maintenance](AUTHORS.md) for publisher and trademark details.
+
+## AI-assisted development
+
+Generative AI tools assisted with parts of the design, implementation, tests,
+and documentation. The maintainer remains responsible for review, testing, and
+releases.
